@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-learning-lab"
+version = "0.1.0"
+description = "Runnable notebooks connecting multimodal learning foundations to biomedical experiments."
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Agustín González-Reymundez"}]
+dependencies = [
+  "numpy>=1.26,<3", "pandas>=2.2,<3", "matplotlib>=3.8,<4",
+  "scikit-learn>=1.4,<2", "torch>=2.5,<3"
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4,<5", "ipykernel>=6,<7", "nbclient>=0.10,<1", "nbformat>=5.10,<6"]
+dev = ["pytest>=8,<9", "nbclient>=0.10,<1", "nbformat>=5.10,<6", "ipykernel>=6,<7"]
+tcga = ["pyreadr>=0.5,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

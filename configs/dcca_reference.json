@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/jameschapman19/cca_zoo",
+  "tag": "v2.5.0",
+  "commit": "279964ce9f25a961587037e70269414362269edd",
+  "selection": "Provisional reference until the user supplies a specific notebook link",
+  "example_notebook_page": "https://cca-zoo.readthedocs.io/en/latest/auto_examples/plot_dcca.html",
+  "source_note": "The published notebook is generated from examples/plot_dcca.py. Pin the Git source, not the moving latest documentation URL.",
+  "training_has_been_run": false,
+  "files": {
+    "examples/plot_dcca.py": {
+      "sha256": "34765fce6392b5ad109fa6267783fccaaf513ef31dec3dd71cc90e8e7eb7521c",
+      "blob_sha": "cffa797f42044a419fc9a3b28e4eb5bea5af5ace"
+    },
+    "examples/plot_dcca_custom_data.py": {
+      "sha256": "8db2cb5691ff214ad0eae931b5979ae327b1029642ddea1b93d1b0fc9d360fdf",
+      "blob_sha": "a65477b0a154680817d842b6cd9c7d331e7cecff"
+    },
+    "cca_zoo/deep/_discriminative/_dcca.py": {
+      "sha256": "5e059bab6483092ce62756b0bbed1956f1161c7f328e455aa5ce8d75d919b9f9",
+      "blob_sha": "94b2f8da13a2af4d8b764caec6dc1d9f8f8d9eb9"
+    },
+    "cca_zoo/deep/objectives.py": {
+      "sha256": "320a6824b6d2cfeab8be78124dbba27a465a9766379cac1897f227b888ff0a4b",
+      "blob_sha": "1ce1adb52265856e8ec5f18b493d7b8a7eeca7d9"
+    },
+    "LICENSE": {
+      "sha256": "eba2436aeef3efb1d75ae04b18d9376ce94bf2f2a36855b7e9d2fbc2023724da",
+      "blob_sha": "09a96dc71045caf5d751455014b39a8d70c1a9d8"
+    }
+  }
+}
