@@ -1,91 +1,20 @@
 # Multimodal Learning Lab
 
-**From classical shared representations to modern multimodal models, with runnable notebooks and biomedical applications.**
+Which gene expression and DNA methylation patterns recur across groups of tumors? Does a deep model recover those relationships more consistently than a linear or kernel method?
 
-This is my working companion to a series of blog posts about multimodal machine learning. Each notebook develops a question, connects the mathematics to an implementation, and reports what the experiment can and cannot establish.
+[**Explore TCGA with CCA-Zoo**](notebooks/tcga_cca_zoo.ipynb)
 
-The first sequence covers shared versus modality-specific variation, linear CCA, whitening, and Deep CCA. The first real-data project uses my public TCGA pan-cancer dataset. Later topics include multimodal VAEs, contrastive learning, and learned fusion.
+The notebook compares seven methods on the same patient partitions. It tracks how well each association carries across halves and which genes and methylation features recur when each half is analyzed independently.
 
-## Notebook index
+The [pan-cancer data](https://data.mendeley.com/datasets/r8p67nfjc8/1) were adjusted for covariates across the full cohort. The comparisons measure stability within that adjusted cohort. Independent data would be needed to establish predictive performance or validate the biological findings.
 
-Paths and notebook numbers are intended to stay stable so blog posts can link to them.
+## Run
 
-| Notebook | Lecture connection | Data needed | Status |
-|---|---|---|---|
-| [01 · Shared and private signal](notebooks/01_shared_and_private_signal.ipynb) | Lesson 1 | None | Executable illustration |
-| [02 · CCA versus standardized PLS](notebooks/02_cca_and_standardized_pls.ipynb) | Lesson 2 and follow-up | None | Executable comparison |
-| [03 · Whitening and SVD](notebooks/03_whitening_and_svd.ipynb) | Lesson 3 | None | Executable derivation |
-| [04 · The Deep CCA objective](notebooks/04_deep_cca_objective.ipynb) | Lessons 4–5 | None | Loss and gradient checks; not a training-procedure reference |
-| [05 · TCGA data audit](notebooks/05_tcga_data_audit.ipynb) | First real-data project | Optional local RData files | Runs without data; audits supplied files when available |
-| [06 · Extracting the reference DCCA procedure](notebooks/06_dcca_reference_procedure.ipynb) | Practical workflow | Versioned source manifest | Source-to-TCGA procedure map |
-
-TCGA training results have **not** been produced. Notebook 05 does not manufacture results or infer unknown R object names. The small generated-data illustrations validate mechanisms; they are not paper-scale benchmark reproductions.
-
-Blog posts will be linked in [the post index](docs/blog/index.md) as they are published. No blog service or publishing workflow is required to use the notebooks.
-
-## Setup
-
-Python 3.11 or 3.12 is recommended. From the repository root:
+With Python 3.12 in a fresh environment, run
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-# CPU PyTorch; choose a suitable build from pytorch.org for GPU use.
-python -m pip install 'torch>=2.5,<3' --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
-python -m ipykernel install --user --name multimodal-learning-lab --display-name 'Multimodal Learning Lab'
-jupyter lab
+jupyter lab notebooks/tcga_cca_zoo.ipynb
 ```
 
-Select the **Multimodal Learning Lab** kernel. Install the project in editable mode even if you open notebooks from their own folder; shared code is imported from `src/`.
-
-`requirements.txt` installs portable dependency ranges. `requirements-lock.txt` records the exact CPU environment tested for this snapshot, including development dependencies; it is not a universal CUDA/macOS lock. See [reproducibility notes](docs/reproducibility.md).
-
-```bash
-python -m pip install -e '.[dev]'
-python -m pytest
-python scripts/execute_notebooks.py
-```
-
-The notebook runner uses the current Python interpreter's environment and writes freshly executed copies under `outputs/executed/`. It never overwrites the source notebooks.
-
-If the host does not permit local Jupyter/ZMQ sockets, use `python scripts/execute_notebooks.py --in-process`. This executes all plain-Python cells and captures figures, but does not test the Jupyter kernel transport. Notebook metadata records that execution mode.
-
-## Repository layout
-
-```text
-notebooks/              Numbered explanations and runnable experiments
-src/multimodal_lab/     Small reusable implementations, separate from narrative
-tests/                 Numerical correctness and gradient checks
-configs/               Versioned experiment and dataset specifications
-data/raw/              Local source files; ignored by Git
-data/processed/        Local derived matrices; ignored by Git
-outputs/               Generated figures, executed notebooks, metrics; ignored by Git
-scripts/               Notebook execution and data-inspection entry points
-docs/                  Data provenance, reproduction scope, and blog post index
-.github/workflows/     CPU tests and notebook smoke checks
-```
-
-## Preprocessed TCGA data used in ["Multi-omic signatures identify pan-cancer classes of tumors beyond tissue of origin"](https://www.nature.com/articles/s41598-020-65119-5)
-
-Pinned source: [Multi-Omic Pan-Cancer data from TCGA, version 1](https://data.mendeley.com/datasets/r8p67nfjc8/1), DOI **10.17632/r8p67nfjc8.1**, published 1 June 2020.
-
-The public description reports 5,408 observations with expression, methylation, and copy-number blocks. We will start with expression and methylation, using CNV later. The matrices and their original annotations remain in the source dataset, rather than being copied into Git.
-
-Read [the data guide](data/README.md) before downloading or transforming files.
-
-
-## Reproduction scope
-
-The explanatory Deep CCA helper follows the regularized canonical-correlation objective from Andrew et al. (2013), with Cholesky whitening as an equivalent numerical formulation. The practical training workflow is to be extracted from an upstream DCCA example notebook, rather than invented from that helper. See [the procedure map](docs/dcca_reference_procedure.md) and [the reproduction card](docs/reproduction_card.md) for the selected source, its version, and changes needed for TCGA. No exact reproduction of the 2013 paper's training protocol or headline results is claimed.
-
-## References and license
-
-References are collected in [references.bib](references.bib). Main starting points:
-
-- Andrew et al. (2013), [Deep Canonical Correlation Analysis](https://proceedings.mlr.press/v28/andrew13.html).
-- González-Reymúndez and Vázquez (2020), [Multi-omic signatures identify pan-cancer classes of tumors beyond tissue of origin](https://doi.org/10.1038/s41598-020-65119-5).
-
-Repository code and original notebook text: MIT. The TCGA-derived dataset is separately licensed CC BY 4.0 according to its Mendeley record; its attribution and terms are not replaced by this repository's software license.
+The default run uses simulated data to check the analysis. Follow the [data guide](data/README.md) to switch to TCGA.

@@ -2,10 +2,10 @@
   "repository": "https://github.com/jameschapman19/cca_zoo",
   "tag": "v2.5.0",
   "commit": "279964ce9f25a961587037e70269414362269edd",
-  "selection": "Provisional reference until the user supplies a specific notebook link",
+  "selection": "Historical example for encoder and trainer setup. Runtime uses CCA-Zoo 4.0.1.",
   "example_notebook_page": "https://cca-zoo.readthedocs.io/en/latest/auto_examples/plot_dcca.html",
   "source_note": "The published notebook is generated from examples/plot_dcca.py. Pin the Git source, not the moving latest documentation URL.",
-  "training_has_been_run": false,
+  "original_v2_training_has_been_run": false,
   "files": {
     "examples/plot_dcca.py": {
       "sha256": "34765fce6392b5ad109fa6267783fccaaf513ef31dec3dd71cc90e8e7eb7521c",

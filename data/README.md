@@ -1,37 +1,10 @@
-# TCGA source data and audit
+# Pan-cancer data
 
-Use **version 1** of https://data.mendeley.com/datasets/r8p67nfjc8/1 .
+Use [release 1](https://doi.org/10.17632/r8p67nfjc8.1) and review the [original preprocessing](https://doi.org/10.1038/s41598-020-65119-5). Keep the CC BY 4.0 attribution with derivative data. The software license covers code separately.
 
-Published metadata (not file-level verification):
+1. Place GE.RData and METH.RData in data/raw. Run `python scripts/audit_tcga.py` locally to inspect object names, dimensions and identifiers. Keep previews private.
+2. Set the object names and transpose flags in the notebook after verifying the axes. Each matrix needs a labeled sample axis and unique feature labels. If R dimnames are lost, recover them from the original annotation before proceeding. Do not align by row order or reapply the published adjustments.
+3. Supply data/raw/samples.csv with string columns sample_id, patient_id and cancer. Use verified annotations. Select one paired specimen per patient in advance using a consistent rule. The manifest defines the cohort. Every listed sample must occur in both views and every cancer needs at least two patients. Review small strata before interpreting the shuffle control.
+4. Set TCGA = True. The notebook uses all original features for interpretation and fits PCA separately in each half. Allow several GB of memory. The optional kernel fit scales cubically in patients.
 
-| Expected file | Modality | Published feature count |
-|---|---|---:|
-| GE.RData | Gene expression | 20,319 |
-| METH.RData | CpG-island methylation | 28,241 |
-| CNV.RData | Gene-level copy-number intensity | 11,552 |
-
-The record reports 5,408 samples across 33 cancer types. Do not assume that all samples are unique patients or that file rows are already in identical order.
-
-## Local setup
-
-1. Download the files from the pinned dataset page and put them in `data/raw/` (or set `TCGA_DATA_DIR` to another folder).
-2. Install the optional reader: `python -m pip install -e '.[tcga]'`.
-3. Run notebook 05 or `python scripts/audit_tcga.py`.
-4. Review R object names, matrix orientation, exact sample/feature identifiers, missingness, and any phenotype objects before creating paired matrices.
-
-The audit prints inventories and file SHA-256 checksums without rewriting the data. `pyreadr` can read many R matrices and data frames but not arbitrary R object classes. If it cannot decode a file, inspect/export the object with R rather than guessing its layout.
-
-No automated downloader is included: the site's direct metadata/download endpoint returned HTTP 403 during setup. No data file was downloaded, and no sample-ID convention has been verified. This is a documented access limitation, not evidence that the dataset itself is unavailable.
-
-## Before fitting models
-
-- Establish which dimension corresponds to samples using actual identifiers and annotations. Do not transpose solely from the larger dimension.
-- Require unique sample IDs and align by identity; never silently pair rows by their current order. Derive patient grouping from verified metadata/barcodes, and keep a patient's samples in a single partition.
-- Audit transformation history. The publication describes imputation, ComBat, and tissue adjustment; establish which operations are present in these particular files and whether they used the full cohort.
-- Do not log or standardize an already transformed matrix blindly. In particular, verify the stored methylation transformation rather than relying solely on the formula printed in the record.
-- Split before fitting any new imputation, scaling, feature selection, PCA, CCA alignment, or network. Reuse training-fitted transformations on validation/test observations.
-- Tune on validation data; reserve the final test set. Raw omics feature-space CCA may be too large or singular: a train-fitted PCA baseline and/or ridge are required design choices.
-- Compare fixed held-out canonical scores. Re-fitting CCA directions on the test set answers a different question and must not be labeled as inductive performance.
-- Tissue-adjusted features make tissue-of-origin prediction an unsuitable sole success criterion. Methylation-derived immune scores may not be independent validation of methylation representations.
-
-Original source and article attribution must accompany redistributed derived data. Raw matrices, real sample IDs, phenotype tables, and generated patient-level outputs are ignored by Git in this repository.
+Record source hashes, exclusions, sample selection, feature annotation version and run settings alongside any findings. The R object layout and annotation mapping have yet to be verified on the actual files.

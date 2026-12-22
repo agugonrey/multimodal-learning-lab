@@ -1,3 +1,1 @@
-# Portable dependency ranges; exact tested versions are in requirements-lock.txt.
-# Install PyTorch for your CPU/GPU from https://pytorch.org/get-started/locally/ first.
--e .[notebooks]
+-e .[notebooks,tcga]
