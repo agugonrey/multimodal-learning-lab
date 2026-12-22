@@ -68,15 +68,14 @@ docs/                  Data provenance, reproduction scope, and blog post index
 .github/workflows/     CPU tests and notebook smoke checks
 ```
 
-## TCGA project
+## Preprocessed TCGA data used in ["Multi-omic signatures identify pan-cancer classes of tumors beyond tissue of origin"](https://www.nature.com/articles/s41598-020-65119-5)
 
 Pinned source: [Multi-Omic Pan-Cancer data from TCGA, version 1](https://data.mendeley.com/datasets/r8p67nfjc8/1), DOI **10.17632/r8p67nfjc8.1**, published 1 June 2020.
 
 The public description reports 5,408 observations with expression, methylation, and copy-number blocks. We will start with expression and methylation, using CNV later. The matrices and their original annotations remain in the source dataset, rather than being copied into Git.
 
-Read [the data guide](data/README.md) before downloading or transforming files. Sample IDs, orientation, and preprocessing history must be verified from the actual files. Download access was unavailable during initial setup, so no packaged matrix has been inspected yet.
+Read [the data guide](data/README.md) before downloading or transforming files.
 
-The initial comparison is **regularized linear CCA versus Deep CCA**, with patient-level splits when necessary, matched/shuffled pairing controls, training-only fitted transformations, and separate representation and downstream evaluations. Full-cohort preprocessing already present in the published data limits claims of a fully inductive raw-to-prediction evaluation.
 
 ## Reproduction scope
 
